@@ -228,6 +228,7 @@ Preview deployments (`*.vercel.app`) are matched by pattern, so branch deploys k
 | Make a booking | Appears under Dashboard → Bookings |
 | Log in as `rahim@repairhub.com` | Sees the incoming job, can accept it |
 | Browser console | No CORS errors |
+| `GET /health` on the API | every check reads `ok` / `set`, and `NODE_ENV` is `production` |
 
 If the homepage loads but shows no data, it's almost always CORS or a wrong `NEXT_PUBLIC_API_URL`. Open DevTools → Network and look at the failing request.
 
@@ -240,6 +241,22 @@ The API is designed to refuse to boot rather than run with an insecure default. 
 
 **CORS error in the browser console**
 `CLIENT_URL` on the API doesn't match the site's origin exactly — check for a trailing slash or `http` vs `https`. Redeploy after fixing.
+
+**`the URL must start with the protocol postgresql:// or postgres://`**
+The value reached the function but isn't a valid connection string. Almost always the **quotes came along with it** — in a `.env` file you write `DATABASE_URL="postgresql://…"` and dotenv strips them, but pasting that same line into the Vercel dashboard stores the quotes as part of the value.
+
+Open `https://your-api.vercel.app/health` — it tells you exactly which variable is malformed, without printing any values:
+
+```json
+{
+  "checks": {
+    "DATABASE_URL": "invalid — value is wrapped in quotes, remove them",
+    "NODE_ENV": "MISSING (defaults to development)"
+  }
+}
+```
+
+In Vercel, the value should start with `postgresql://` and have no quotes, no spaces, no line breaks.
 
 **`Can't reach database server`**
 `DATABASE_URL` is wrong, or missing `?sslmode=require`. Neon needs SSL.
