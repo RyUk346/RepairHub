@@ -1,0 +1,167 @@
+/* Calendar base styles — must precede the Tailwind layers.
+   Our own classNames in DateTimePicker sit on top of these. */
+@import 'react-day-picker/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-ink-800 antialiased;
+}
+
+::selection {
+  @apply bg-brand-600/15 text-brand-900;
+}
+
+/* Slimmer scrollbar so long dashboards feel less heavy */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-ink-200;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-ink-300;
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5
+           text-sm font-semibold transition-all duration-200
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600
+           disabled:pointer-events-none disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 hover:shadow-glow active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn bg-white text-ink-700 ring-1 ring-inset ring-ink-200 hover:bg-ink-50 hover:ring-ink-300 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-ink-600 hover:bg-ink-100 hover:text-ink-900;
+  }
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-700 active:scale-[0.98];
+  }
+  .btn-white {
+    @apply btn bg-white text-brand-700 shadow-lg hover:bg-brand-50 active:scale-[0.98];
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+  .btn-lg {
+    @apply rounded-xl px-7 py-3.5 text-base;
+  }
+
+  /* ── Forms ───────────────────────────────────────────── */
+  .input {
+    @apply w-full rounded-xl border-0 bg-white px-4 py-2.5 text-sm text-ink-900 shadow-sm
+           ring-1 ring-inset ring-ink-200 transition placeholder:text-ink-400
+           focus:ring-2 focus:ring-inset focus:ring-brand-500 disabled:bg-ink-50 disabled:text-ink-400;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-700;
+  }
+
+  /* ── Surfaces ────────────────────────────────────────── */
+  .card {
+    @apply rounded-2xl bg-white shadow-soft ring-1 ring-ink-200/70;
+  }
+  .card-hover {
+    @apply card transition-shadow duration-300 hover:shadow-lift;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1
+           text-xs font-semibold uppercase tracking-wider text-brand-700 ring-1 ring-inset ring-brand-100;
+  }
+
+  /* ── Typography ──────────────────────────────────────── */
+  .h1 {
+    @apply font-display text-4xl font-bold leading-[1.1] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl;
+  }
+  .h2 {
+    @apply font-display text-3xl font-bold leading-tight tracking-tight text-ink-900 sm:text-4xl;
+  }
+  .h3 {
+    @apply font-display text-xl font-semibold tracking-tight text-ink-900;
+  }
+  .lede {
+    @apply text-base leading-relaxed text-ink-600 sm:text-lg;
+  }
+
+  /* ── Layout ──────────────────────────────────────────── */
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  /* ── Loading ─────────────────────────────────────────── */
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-ink-100;
+  }
+  .skeleton::after {
+    @apply absolute inset-0 -translate-x-full animate-shimmer
+           bg-gradient-to-r from-transparent via-white/70 to-transparent;
+    content: '';
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Calendar (react-day-picker) ─────────────────────────────
+   DayPicker merges `classNames` shallowly over its defaults, so every key we
+   pass in DateTimePicker fully replaces the library's own class. What is left
+   for CSS is the root: its variables drive spacing and the focus outline. */
+.rdp-repairhub {
+  --rdp-accent-color: theme('colors.brand.600');
+  --rdp-accent-background-color: theme('colors.brand.50');
+  --rdp-day-height: 2.25rem;
+  --rdp-day-width: 2.25rem;
+  --rdp-day_button-height: 2.25rem;
+  --rdp-day_button-width: 2.25rem;
+  --rdp-day_button-border-radius: 0.5rem;
+  --rdp-day_button-border: none;
+  --rdp-outline: 2px solid theme('colors.brand.500');
+  --rdp-outline-selected: 2px solid theme('colors.brand.500');
+  --rdp-months-gap: 0;
+
+  /* The nav is absolutely positioned over the caption. */
+  position: relative;
+  margin: 0;
+  font-family: inherit;
+}
